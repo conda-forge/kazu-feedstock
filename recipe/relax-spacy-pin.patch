@@ -1,0 +1,11 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -17,7 +17,7 @@
+ dependencies = [
+   # pinning spacy because larger versions cause dependcy issues with thinc and various packages on 7/10/2024
+   # Also needs to be at least 3.4.2 on python 3.11 (see https://github.com/explosion/spaCy/issues/12697)
+-  "spacy==3.7.0",
++  "spacy>=3.7.0",
+   # note to kazu devs: if the torch version changes in future,
+   # we need to change for CI jobs where we specify this install
+   # elsewhere because of the CPU wheel needing a different pypi index.

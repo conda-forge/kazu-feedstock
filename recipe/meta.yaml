@@ -1,13 +1,16 @@
 {% set name = "kazu" %}
-{% set version = "2.2.0" %}
+{% set version = "2.4.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/kazu-{{ version }}.tar.gz
-  sha256: 756cc79fae6a2057f5f6595362431c2e2908ce34b020936e0a0715c34c0c0471
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/kazu-{{ version }}.tar.gz
+  sha256: ed3bce007e65458791d03ad2be5be3e73bd1b02409d240971fc9656c29eb0465
+  patches:
+    # upstream pins spacy==3.7.0, which is not available on conda-forge
+    - relax-spacy-pin.patch
 
 build:
   noarch: python
@@ -16,18 +19,19 @@ build:
 
 requirements:
   host:
-    - python >=3.9
+    - python {{ python_min }}
     - hatchling
     - pip
   run:
-    - python >=3.9
-    - spacy >=3.2.2
+    - python >={{ python_min }}
+    - spacy >=3.7.0
     - pytorch >=2.0.0
     - transformers >=4.0.0
     - rdflib >=6.0.0
     - requests >=2.20.0
     - hydra-core >=1.3.0
-    - pandas >=1.0.0
+    - pandas
+    - pyarrow
     - pyahocorasick
     - pymongo >=4.3.3
     - rapidfuzz >=1.0.0
@@ -46,6 +50,7 @@ test:
   commands:
     - pip check
   requires:
+    - python {{ python_min }}
     - pip
 
 about:
